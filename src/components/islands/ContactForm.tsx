@@ -172,7 +172,7 @@ export default function ContactForm() {
       <Field
         id={`${baseId}-process`}
         name="process"
-        label="Processus à automatiser"
+        label="Votre projet en une phrase"
         value={fields.process}
         error={errors.process}
         required
@@ -210,7 +210,7 @@ export default function ContactForm() {
             required
             aria-invalid={errors.consent ? 'true' : undefined}
             aria-describedby={errors.consent ? `${baseId}-consent-error` : undefined}
-            className="mt-1 size-4 accent-gold-400"
+            className="mt-1 size-4 accent-[#63c8ff]"
             onChange={(event) => update('consent', event.target.checked)}
           />
           <span>J’accepte qu’Atomixia utilise ces informations pour répondre à ma demande.</span>
@@ -221,13 +221,13 @@ export default function ContactForm() {
           </p>
         )}
         <p className="mt-2 text-sm">
-          <a className="text-gold-300 underline underline-offset-4" href="/confidentialite">
+          <a className="text-ion underline underline-offset-4" href="/confidentialite">
             Politique de confidentialité
           </a>
         </p>
       </div>
 
-      <button className="btn btn-gold" type="submit" disabled={status === 'sending'}>
+      <button className="cta" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Envoi…' : 'Envoyer la demande'}
       </button>
     </form>

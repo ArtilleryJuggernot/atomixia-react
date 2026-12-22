@@ -1,0 +1,41 @@
+---
+import Visual from '../visual/Visual.astro';
+import ContactForm from '../islands/ContactForm';
+import { site } from '../../lib/site';
+
+interface Props {
+  label?: string;
+  headingLevel?: 'h1' | 'h2';
+}
+
+const { label = '07 — Contact', headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<section id="contact" class="contact-zone" aria-labelledby="contact-title">
+  <Visual scene="liquid-dark" />
+  <div class="shell grid-12 items-start gap-y-14">
+    <div class="col-span-12 lg:col-span-6" data-reveal>
+      <p class="mono index-line">{label}</p>
+      <Heading id="contact-title" class="contact-title mt-8" lang="en">
+        Have an idea? <span class="serif prism">Let’s make it real.</span>
+      </Heading>
+      <p class="lede mt-8">
+        Décrivez votre projet en quelques lignes : la tâche qui vous prend du temps, l’outil qui manque, le système à sécuriser. Réponse sous
+        {site.response}.
+      </p>
+      <div class="contact-lines mt-10">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
+        <p class="mono mt-3">{site.city} · {site.region}</p>
+      </div>
+    </div>
+    <div class="col-span-12 lg:col-span-6">
+      <div class="glass-panel">
+        <p class="t-3">Parlons de votre projet.</p>
+        <p class="mt-2 mb-8 text-sm text-parchment-dim">Le formulaire arrive dans une boîte réelle. Pas de lettre d’information.</p>
+        <ContactForm client:visible />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,253 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Visual from '../components/visual/Visual.astro';
+import { universes, type ServiceView } from '../lib/universes';
+import { site } from '../lib/site';
+
+interface Props {
+  view: ServiceView;
+  demoTitle: string;
+  demoText: string;
+}
+
+const { view, demoTitle, demoText } = Astro.props;
+const { service } = view;
+const others = universes.filter((universe) => universe.href !== view.href);
+const crumbs = [
+  { name: 'Accueil', href: '/' },
+  { name: 'Expertises', href: '/services' },
+  { name: view.title, href: view.href },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: view.title,
+    serviceType: view.offers,
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: [
+      { '@type': 'City', name: site.city },
+      { '@type': 'AdministrativeArea', name: site.region },
+    ],
+    description: view.seo.description,
+    url: `${site.url}${view.href}`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: service.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: `${site.url}${crumb.href === '/' ? '/' : crumb.href}`,
+    })),
+  },
+];
+---
+
+<Base title={view.seo.title} description={view.seo.description} path={view.href} jsonLd={jsonLd}>
+  <Header />
+  <main id="contenu" class={view.tone}>
+    <section class="page-head page-head--split" aria-labelledby="service-title">
+      <Visual scene={view.scene} eager />
+      <div class="shell page-head__content">
+        <nav aria-label="Fil d’Ariane" class="mono">
+          <ol class="crumbs">
+            {
+              crumbs.map((crumb, index) =>
+                index < crumbs.length - 1 ? (
+                  <li>
+                    <a href={crumb.href}>{crumb.name}</a> <span aria-hidden="true">/</span>
+                  </li>
+                ) : (
+                  <li aria-current="page" class="text-parchment">
+                    {crumb.name}
+                  </li>
+                ),
+              )
+            }
+          </ol>
+        </nav>
+        <div class="mt-12 max-w-4xl" data-reveal>
+          <p class="mono mono--tone">{view.index} — <span lang="en">{view.name}</span></p>
+          <h1 id="service-title" class="t-1 mt-6">{view.title}</h1>
+          <p class="universe__promise">{view.promise}</p>
+          <p class="lede mt-8">{service.lede}</p>
+          <div class="hero__actions mt-10">
+            <a class="cta" href="/contact" data-magnetic>{service.cta} <span class="cta-arrow" aria-hidden="true">→</span></a>
+            <a class="cta cta--ghost" href="#demo" data-magnetic>Voir la démonstration</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="probleme-title">
+      <div class="shell grid-12 gap-y-12">
+        <div class="col-span-12 lg:col-span-6" data-reveal>
+          <p class="mono index-line mono--tone">Le problème</p>
+          <h2 id="probleme-title" class="t-2 mt-8 serif">{service.problem}</h2>
+        </div>
+        <div class="col-span-12 lg:col-span-5 lg:col-start-8" data-reveal>
+          <p class="mono">Pour qui</p>
+          <ul class="outcomes mt-6">
+            {service.audiences.map((audience) => <li><span>{audience}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section !pt-0" aria-labelledby="offre-title">
+      <div class="shell grid-12 gap-y-12">
+        <div class="col-span-12 lg:col-span-5" data-reveal>
+          <p class="mono index-line mono--tone">Ce que couvre cet univers</p>
+          <h2 id="offre-title" class="t-2 mt-8">Six terrains d’intervention.</h2>
+          <ul class="offer-grid mt-10 !grid-cols-1">
+            {
+              view.offers.map((offer, index) => (
+                <li>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {offer}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="col-span-12 lg:col-span-6 lg:col-start-7" data-reveal>
+          <p class="mono">Ce que vous y gagnez</p>
+          <ol class="outcomes mt-6">
+            {
+              view.outcomes.map((outcome) => (
+                <li>
+                  <div>
+                    <h3 class="t-3">{outcome.title}</h3>
+                    <p class="mt-2 text-parchment-dim">{outcome.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section" aria-labelledby="demo-title">
+      <div class="shell">
+        <div class="grid-12" data-reveal>
+          <div class="col-span-12 lg:col-span-6">
+            <p class="mono index-line mono--tone">Démonstration interactive</p>
+            <h2 id="demo-title" class="t-2 mt-8">{demoTitle}</h2>
+          </div>
+          <p class="lede col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end">{demoText}</p>
+        </div>
+        <div class="mt-14">
+          <slot name="demo" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="livre-title">
+      <div class="shell">
+        <div data-reveal>
+          <p class="mono index-line mono--tone">Concrètement</p>
+          <h2 id="livre-title" class="t-2 mt-8 max-w-3xl">Ce que nous livrons.</h2>
+        </div>
+        <ul class="offer-grid mt-10" data-reveal>
+          {
+            service.delivers.map((item, index) => (
+              <li class="!font-sans !text-base !tracking-normal">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+
+        <h3 class="mono mt-20" data-reveal>Déroulé d’une mission</h3>
+        <ol class="steps-inline mt-8" data-reveal>
+          {
+            service.engagement.map((step) => (
+              <li>
+                <h4 class="font-display text-xl tracking-tight">{step.title}</h4>
+                <p>{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section !pt-0" aria-labelledby="livrables-title">
+      <div class="shell grid-12 gap-y-12">
+        <div class="col-span-12 lg:col-span-5" data-reveal>
+          <p class="mono index-line mono--tone">Livrables</p>
+          <h2 id="livrables-title" class="t-2 mt-8">Ce qui reste entre vos mains.</h2>
+          <ul class="outcomes mt-8">{service.deliverables.map((item) => <li><span>{item}</span></li>)}</ul>
+        </div>
+        <div class="col-span-12 lg:col-span-6 lg:col-start-7" data-reveal>
+          <p class="mono index-line mono--tone">Règles écrites</p>
+          <h2 class="t-2 mt-8">Les détails techniques.</h2>
+          <ul class="outcomes mt-8">{service.technical.map((item) => <li><span>{item}</span></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section !pt-0" aria-labelledby="faq-title">
+      <div class="shell grid-12 gap-y-10">
+        <div class="col-span-12 lg:col-span-4" data-reveal>
+          <p class="mono index-line mono--tone">Questions</p>
+          <h2 id="faq-title" class="t-2 mt-8">Avant de commencer.</h2>
+        </div>
+        <div class="faq col-span-12 lg:col-span-8">
+          {
+            service.faqs.map((faq) => (
+              <details>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section !pt-0" aria-labelledby="suite-title">
+      <div class="shell">
+        <div class="cta-band grid-12 gap-y-10" data-reveal>
+          <div class="col-span-12 lg:col-span-7">
+            <p class="mono mono--tone">Prochaine étape</p>
+            <h2 id="suite-title" class="t-2 mt-6">Et si votre prochain avantage était <span class="serif">déjà à portée de main ?</span></h2>
+            <p class="lede mt-6">Décrivez la situation en quelques lignes. Réponse sous {site.response}.</p>
+            <a class="cta mt-10" href="/contact" data-magnetic>{service.cta} <span class="cta-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="col-span-12 lg:col-span-4 lg:col-start-9 lg:self-end">
+            <p class="mono">Les autres univers</p>
+            <ul class="also-list mt-4 !grid-cols-1">
+              {
+                others.map((other) => (
+                  <li>
+                    <a href={other.href}>
+                      <span>{other.title}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

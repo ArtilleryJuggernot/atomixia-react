@@ -1,0 +1,50 @@
+---
+import Visual from '../visual/Visual.astro';
+import { pillars } from '../../lib/studio';
+
+interface Props {
+  index?: string;
+  link?: boolean;
+}
+
+const { index = '06', link = true } = Astro.props;
+---
+
+<section id="studio" class="section" aria-labelledby="studio-title">
+  <div class="shell grid-12 items-center">
+    <div class="col-span-12 lg:col-span-6">
+      <div data-reveal>
+        <p class="mono index-line">{index} — Studio</p>
+        <h2 id="studio-title" class="t-1 mt-8">Un studio indépendant. <span class="serif prism">Une relation directe.</span></h2>
+        <p class="lede mt-8">
+          Atomixia est un studio basé à Lyon. Vous parlez à la personne qui conçoit, construit et sécurise votre système, du premier
+          échange à la mise en production.
+        </p>
+      </div>
+      <ul class="pillars mt-12" data-reveal>
+        {
+          pillars.map((pillar) => (
+            <li>
+              <span class="serif">{pillar.title}</span>
+              <p>{pillar.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        link && (
+          <p class="mt-10">
+            <a class="link-arrow" href="/about">
+              Découvrir le studio <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        )
+      }
+    </div>
+    <div class="col-span-12 lg:col-span-5 lg:col-start-8">
+      <div class="about-visual">
+        <Visual scene="mark" />
+      </div>
+    </div>
+  </div>
+</section>

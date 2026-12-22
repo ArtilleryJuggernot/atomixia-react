@@ -1,41 +1,75 @@
 ---
-import Mark from './Mark.astro';
-import { nav, navGroups } from '../lib/site';
+import { nav, site } from '../lib/site';
+import { universes } from '../lib/universes';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-function active(href: string) {
-  const clean = href.split('#')[0] || '/';
-  if (href.includes('#')) return false;
-  if (clean === '/') return path === '/';
-  return path === clean || path.startsWith(`${clean}/`);
+function current(href: string) {
+  if (href.includes('#')) return undefined;
+  return path === href || path.startsWith(`${href}/`) ? 'page' : undefined;
 }
-
-const links = [
-  { href: navGroups[0].items[0].href, label: 'Automatisation' },
-  { href: navGroups[0].items[1].href, label: 'Logiciels' },
-  { href: navGroups[1].items[0].href, label: 'Conseil SI' },
-  { href: navGroups[1].items[1].href, label: 'Cybersécurité' },
-  ...nav,
-];
 ---
 
-<header id="site-header" class="z-40 border-b border-gold-400/20 bg-ink-950/95 backdrop-blur-md">
-  <div class="header-row mx-auto max-w-6xl px-5 py-3 sm:px-8">
-    <a href="/" class="brand-lockup text-parchment" aria-label="Atomixia, accueil">
-      <span class="brand-mark">
-        <Mark />
-      </span>
-      <span class="chrome font-display text-sm tracking-[0.22em] sm:text-base">ATOMIXIA</span>
+<header class="site-header">
+  <div class="shell site-header__row">
+    <a href="/" class="brand" aria-label="Atomixia, accueil">
+      <img src="/brand/mark.webp" alt="" width="720" height="474" decoding="async" fetchpriority="high" />
+      <span class="brand__word" aria-hidden="true">ATOMIX<b>IA</b></span>
     </a>
-    <nav class="nav-bar" aria-label="Navigation principale">
+
+    <nav class="nav-pill" aria-label="Navigation principale">
       {
-        links.map((item) => (
-          <a href={item.href} aria-current={active(item.href) ? 'page' : undefined} class="nav-link">
+        nav.map((item) => (
+          <a href={item.href} aria-current={current(item.href)}>
             {item.label}
           </a>
         ))
       }
-      <a class="btn btn-gold nav-cta" href="/contact">Parler de mon projet</a>
     </nav>
+
+    <a class="cta cta--small header-cta" href="/contact" data-magnetic="0.2">Parlons de votre projet</a>
+
+    <button class="menu-button" type="button" aria-label="Ouvrir le menu" aria-haspopup="dialog" aria-expanded="false" data-menu-open>
+      <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+    </button>
   </div>
 </header>
+
+<dialog class="menu-dialog" aria-label="Menu">
+  <div class="shell menu-dialog__inner">
+    <div class="site-header__row">
+      <a href="/" class="brand" aria-label="Atomixia, accueil">
+        <img src="/brand/mark.webp" alt="" width="720" height="474" decoding="async" />
+        <span class="brand__word" aria-hidden="true">ATOMIX<b>IA</b></span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Fermer le menu" data-menu-close>
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
+      </button>
+    </div>
+    <nav class="menu-links" aria-label="Menu principal">
+      <a href="/" aria-current={path === '/' ? 'page' : undefined}><span class="mono">00</span>Accueil</a>
+      {
+        nav.map((item, index) => (
+          <>
+            <a href={item.href} aria-current={current(item.href)}>
+              <span class="mono">{String(index + 1).padStart(2, '0')}</span>
+              {item.label}
+            </a>
+            {item.href === '/services' && (
+              <div class="menu-sub">
+                {universes.map((universe) => (
+                  <a href={universe.href} aria-current={current(universe.href)}>
+                    {universe.title}
+                  </a>
+                ))}
+              </div>
+            )}
+          </>
+        ))
+      }
+    </nav>
+    <div class="mt-auto grid gap-4 pt-10">
+      <a class="cta" href="/contact">Parlons de votre projet <span class="cta-arrow" aria-hidden="true">→</span></a>
+      <p class="mono">{site.city} · {site.region}</p>
+    </div>
+  </div>
+</dialog>

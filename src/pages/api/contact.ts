@@ -95,10 +95,10 @@ function htmlPage(title: string, body: string, status: number): Response {
   <meta name="robots" content="noindex" />
   <title>${escapeHtml(title)}</title>
 </head>
-<body style="margin:0;background:#06040f;color:#ece7da;font-family:Georgia,serif;line-height:1.6">
+<body style="margin:0;background:#080b14;color:#ece7da;font-family:Georgia,serif;line-height:1.6">
   <main style="max-width:40rem;margin:0 auto;padding:4rem 1.5rem">
     ${body}
-    <p style="margin-top:2rem"><a style="color:#ffe49a" href="/contact">Retour au contact</a></p>
+    <p style="margin-top:2rem"><a style="color:#e8f0ff" href="/contact">Retour au contact</a></p>
   </main>
 </body>
 </html>`;
@@ -154,7 +154,7 @@ async function notify(record: ReturnType<typeof fieldsFromRecord>, id: string): 
         `E-mail : ${record.email}`,
         `Téléphone : ${record.phone || '—'}`,
         `Entreprise : ${record.company}`,
-        `Processus : ${record.process}`,
+        `Projet : ${record.process}`,
         `Outils : ${record.tools || '—'}`,
         '',
         record.message,

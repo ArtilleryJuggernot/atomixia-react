@@ -10,31 +10,16 @@ export const site = {
   region: 'Auvergne-Rhône-Alpes',
   portfolio: 'https://hugo-jacquel.atomixia.fr',
   response: '24 à 48 h',
-  promise: 'Vos systèmes méritent de devenir intelligents.',
-  signature: 'Quatre capacités. Un système relié.',
+  promise: 'We turn ideas into intelligent systems.',
+  signature: 'Digital intelligence in motion.',
   description:
-    'Atomixia conçoit des logiciels sur mesure, des systèmes d’IA, des automatisations et des tests de sécurité autorisés. Lyon et Auvergne-Rhône-Alpes. La décision reste humaine.',
+    'Studio indépendant à Lyon. Atomixia conçoit des agents IA, des automatisations, des logiciels sur mesure et des audits de cybersécurité qui font gagner du temps aux entreprises d’Auvergne-Rhône-Alpes.',
 } as const;
 
-export const navGroups = [
-  {
-    label: 'Solutions',
-    items: [
-      { href: '/solutions/automatisation-ia', label: 'Automatisation IA', text: 'Agents reliés aux outils, validation humaine.' },
-      { href: '/solutions/saas-logiciels', label: 'SaaS et logiciels', text: 'Applications, plateformes, outils internes.' },
-    ],
-  },
-  {
-    label: 'Expertises',
-    items: [
-      { href: '/expertises/conseil-systeme-information', label: 'Conseil SI', text: 'Cartographie, architecture, priorités.' },
-      { href: '/expertises/cybersecurite-pentest', label: 'Cybersécurité et pentest', text: 'Risques mesurés, périmètre autorisé.' },
-    ],
-  },
-] as const;
-
 export const nav = [
-  { href: '/realisations', label: 'Réalisations' },
-  { href: '/a-propos', label: 'À propos' },
+  { href: '/services', label: 'Expertises' },
+  { href: '/projects', label: 'Réalisations' },
+  { href: '/#approche', label: 'Approche' },
+  { href: '/about', label: 'Studio' },
   { href: '/contact', label: 'Contact' },
 ] as const;

@@ -1,0 +1,61 @@
+---
+import Visual from '../visual/Visual.astro';
+import { universes } from '../../lib/universes';
+---
+
+<section id="expertises" class="universes" data-universes aria-labelledby="expertises-title">
+  <div class="shell universes__intro grid-12">
+    <div class="col-span-12 lg:col-span-7" data-reveal>
+      <p class="mono index-line">03 — Expertises</p>
+      <h2 id="expertises-title" class="t-1 mt-8">Trois univers. <span class="serif prism">Une même exigence.</span></h2>
+    </div>
+    <p class="lede col-span-12 lg:col-span-4 lg:col-start-9 lg:self-end" data-reveal>
+      Automatiser ce qui se répète, construire l’outil qui manque, protéger ce qui existe. Chaque univers commence par un problème réel,
+      jamais par une technologie.
+    </p>
+  </div>
+
+  <div class="universes__stage">
+    <div class="universes__visual">
+      <Visual scene="universes" />
+      <div class="universes__rail" role="group" aria-label="Aller à un univers">
+        {
+          universes.map((universe) => (
+            <button type="button" data-universe-target={universe.id} aria-current="false" lang="en">
+              {universe.index} {universe.name}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="universes__panels shell">
+      {
+        universes.map((universe, index) => (
+          <article
+            class:list={['universe', universe.tone]}
+            id={`univers-${universe.id}`}
+            data-universe
+            data-tone={universe.tone}
+            data-side={index % 2 === 1 ? 'left' : 'right'}
+            aria-labelledby={`univers-${universe.id}-title`}
+          >
+            <div class="universe__body" data-reveal>
+              <p class="universe__index" aria-hidden="true">{universe.index}</p>
+              <p class="mono mono--tone mt-4" lang="en">{universe.name}</p>
+              <h3 id={`univers-${universe.id}-title`} class="t-2 universe__name">{universe.title}</h3>
+              <p class="universe__promise">{universe.promise}</p>
+              <p class="universe__text text-parchment-dim">{universe.summary}</p>
+              <ul class="universe__list">
+                {universe.offers.map((offer) => <li>{offer}</li>)}
+              </ul>
+              <a class="link-arrow mt-8" href={universe.href}>
+                Explorer cet univers <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

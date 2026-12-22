@@ -1,0 +1,92 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Visual from '../components/visual/Visual.astro';
+import AboutSection from '../components/sections/AboutSection.astro';
+import QuoteReel from '../components/islands/QuoteReel';
+import { stoicQuotes } from '../lib/stoic';
+import { site } from '../lib/site';
+
+const about = await getEntry('about', 'page');
+if (!about) throw new Error('Page à propos manquante');
+const description =
+  'Atomixia, studio indépendant fondé par Hugo Jacquel à Lyon. Agents IA, logiciels sur mesure et cybersécurité pour les entreprises d’Auvergne-Rhône-Alpes.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Le studio Atomixia',
+    url: `${site.url}/about`,
+    about: { '@id': `${site.url}/#organization` },
+  },
+];
+---
+
+<Base title="Le studio — Atomixia, Lyon" description={description} path="/about" jsonLd={jsonLd}>
+  <Header />
+  <main id="contenu">
+    <section class="page-head page-head--light" aria-labelledby="about-title">
+      <Visual scene="liquid-light" eager />
+      <div class="shell page-head__content" data-reveal>
+        <p class="mono index-line">Studio · {site.city}</p>
+        <h1 id="about-title" class="t-hero mt-8">
+          Un studio.<br /><span class="serif">Une relation directe.</span>
+        </h1>
+        <p class="lede mt-8">{about.data.editorial}</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="story-title">
+      <div class="shell grid-12 gap-y-12">
+        <div class="col-span-12 lg:col-span-5" data-reveal>
+          <p class="mono index-line">L’histoire</p>
+          <h2 id="story-title" class="t-2 mt-8">{about.data.title}</h2>
+        </div>
+        <div class="col-span-12 grid gap-5 text-lg text-parchment-dim lg:col-span-6 lg:col-start-7" data-reveal>
+          {about.data.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <dl class="facts mt-6">
+            <div>
+              <dt class="mono">Fondateur</dt>
+              <dd>{site.founder}</dd>
+            </div>
+            <div>
+              <dt class="mono">Zone</dt>
+              <dd>{site.city} · {site.region}</dd>
+            </div>
+            <div>
+              <dt class="mono">Contact</dt>
+              <dd><a class="hover:text-ion" href={`mailto:${site.email}`}>{site.email}</a></dd>
+            </div>
+          </dl>
+          <p class="mt-4">
+            <a class="link-arrow" href={site.portfolio} rel="noopener noreferrer">Portfolio de Hugo Jacquel <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <AboutSection index="02" link={false} />
+
+    <section class="section" aria-labelledby="quotes-title">
+      <div class="shell">
+        <p id="quotes-title" class="mono index-line">Ce qui guide le travail</p>
+        <div class="mt-10">
+          <QuoteReel client:visible quotes={stoicQuotes} />
+        </div>
+      </div>
+    </section>
+
+    <section class="section !pt-0" aria-labelledby="about-cta">
+      <div class="shell">
+        <div class="cta-band" data-reveal>
+          <p class="mono mono--tone">Premier échange</p>
+          <h2 id="about-cta" class="t-2 mt-6 max-w-3xl">Vous parlez à la personne <span class="serif">qui construit.</span></h2>
+          <a class="cta mt-10" href="/contact" data-magnetic>Parlons de votre projet <span class="cta-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

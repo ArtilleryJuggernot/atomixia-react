@@ -1,18 +1,23 @@
 /*
  * HIGH: full scenes. MEDIUM: fewer particles, lower pixel ratio.
- * LOW: no WebGL; the CSS poster of each visual stays on screen.
+ * LOW: no WebGL, or WebGL rendered on the CPU (no GPU): the CSS poster of each visual stays on screen.
  */
 export type Quality = 'high' | 'medium' | 'low';
 
 let cached: Quality | null = null;
 
-function webglAvailable(): boolean {
+const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+
+function hardwareWebgl(): boolean {
   try {
     const canvas = document.createElement('canvas');
-    const context = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
+    const attributes = { failIfMajorPerformanceCaveat: true };
+    const context = (canvas.getContext('webgl2', attributes) ?? canvas.getContext('webgl', attributes)) as WebGLRenderingContext | null;
     if (!context) return false;
-    (context as WebGLRenderingContext).getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
+    const info = context.getExtension('WEBGL_debug_renderer_info');
+    const renderer = info ? String(context.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+    context.getExtension('WEBGL_lose_context')?.loseContext();
+    return !SOFTWARE.test(renderer);
   } catch {
     return false;
   }
@@ -29,7 +34,7 @@ export function detectQuality(): Quality {
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  if (reduce || nav.connection?.saveData || !webglAvailable()) {
+  if (reduce || nav.connection?.saveData || !hardwareWebgl()) {
     cached = 'low';
     return cached;
   }

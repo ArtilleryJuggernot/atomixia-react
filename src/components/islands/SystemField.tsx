@@ -63,7 +63,7 @@ export default function SystemField() {
 
     let frame = 0;
     let running = !reduce;
-    const clock = new THREE.Clock();
+    const start = performance.now();
 
     function resize() {
       const width = canvas.clientWidth;
@@ -75,7 +75,7 @@ export default function SystemField() {
     }
 
     function draw() {
-      const elapsed = clock.getElapsedTime();
+      const elapsed = (performance.now() - start) / 1000;
       if (!reduce) {
         points.rotation.y = elapsed * 0.05;
         core.position.x = Math.cos(elapsed * 0.7) * 1.15;

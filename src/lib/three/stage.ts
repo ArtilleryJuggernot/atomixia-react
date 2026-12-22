@@ -127,7 +127,7 @@ export function createStage(options: StageOptions): Stage {
   let disposed = false;
   let lost = false;
   let lastMove = 0;
-  const clock = new THREE.Clock(false);
+  let last = 0;
 
   function resize() {
     const rect = container.getBoundingClientRect();
@@ -162,7 +162,9 @@ export function createStage(options: StageOptions): Stage {
   function step() {
     frame = 0;
     if (!module || lost) return;
-    const delta = Math.min(clock.getDelta(), 1 / 20);
+    const now = performance.now();
+    const delta = Math.min((now - last) / 1000, 1 / 20);
+    last = now;
     input.delta = delta;
     input.time += delta;
     const ease = 1 - Math.pow(0.0015, delta);
@@ -191,14 +193,12 @@ export function createStage(options: StageOptions): Stage {
   function sync() {
     if (running()) {
       if (!frame) {
-        clock.start();
-        clock.getDelta();
+        last = performance.now();
         frame = requestAnimationFrame(step);
       }
     } else if (frame) {
       cancelAnimationFrame(frame);
       frame = 0;
-      clock.stop();
     }
   }
 

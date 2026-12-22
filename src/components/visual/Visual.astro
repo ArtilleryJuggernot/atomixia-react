@@ -1,0 +1,104 @@
+---
+import type { VisualName } from './registry';
+
+interface Props {
+  scene: VisualName;
+  class?: string;
+  /* Load as soon as the browser is idle instead of when the visual nears the viewport. */
+  eager?: boolean;
+  id?: string;
+}
+
+const { scene, class: className = '', eager = false, id } = Astro.props;
+---
+
+<atomixia-visual
+  id={id}
+  class:list={['visual', `visual--${scene}`, className]}
+  data-scene={scene}
+  data-eager={eager ? 'true' : undefined}
+  data-state="idle"
+  aria-hidden="true"
+>
+  <span class="visual-poster"></span>
+</atomixia-visual>
+
+<script>
+  import { detectQuality } from '../../lib/performance/quality';
+  import { registry, type VisualName } from './registry';
+  import type { Stage } from '../../lib/three/stage';
+
+  class AtomixiaVisual extends HTMLElement {
+    private stage: Stage | null = null;
+    private observer: IntersectionObserver | null = null;
+    private pending = new Map<string, unknown>();
+    private started = false;
+    private alive = false;
+
+    connectedCallback() {
+      this.alive = true;
+      const quality = detectQuality();
+      if (quality === 'low') {
+        this.dataset.state = 'static';
+        return;
+      }
+      if (this.dataset.eager === 'true') {
+        const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 200));
+        idle(() => this.start(quality));
+        return;
+      }
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            this.observer?.disconnect();
+            this.start(quality);
+          }
+        },
+        { rootMargin: '400px 0px' },
+      );
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.alive = false;
+      this.observer?.disconnect();
+      this.stage?.dispose();
+      this.stage = null;
+      this.started = false;
+    }
+
+    set(key: string, value: unknown) {
+      this.pending.set(key, value);
+      this.stage?.set(key, value);
+    }
+
+    private async start(quality: 'high' | 'medium') {
+      if (this.started) return;
+      this.started = true;
+      const entry = registry[this.dataset.scene as VisualName];
+      if (!entry) return;
+      try {
+        const [{ createStage }, loaded] = await Promise.all([import('../../lib/three/stage'), entry.load(quality)]);
+        if (!this.alive) return;
+        this.stage = createStage({
+          container: this,
+          tier: quality,
+          maxPixelRatio: loaded.maxPixelRatio,
+          renderScale: loaded.renderScale,
+          cameraZ: entry.cameraZ,
+          fov: entry.fov,
+          factory: loaded.factory,
+          onReady: () => {
+            this.dataset.state = 'live';
+          },
+        });
+        for (const [key, value] of this.pending) this.stage.set(key, value);
+      } catch (error) {
+        console.error(error);
+        this.dataset.state = 'static';
+      }
+    }
+  }
+
+  if (!customElements.get('atomixia-visual')) customElements.define('atomixia-visual', AtomixiaVisual);
+</script>

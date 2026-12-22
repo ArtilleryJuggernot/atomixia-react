@@ -1,0 +1,97 @@
+---
+import { getEntry } from 'astro:content';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import SystemScene from '../../components/islands/SystemScene';
+import TaskMatcher from '../../components/islands/TaskMatcher';
+import NodeMap from '../../components/NodeMap.astro';
+import Perimeter from '../../components/Perimeter.astro';
+import LockScene from '../../components/islands/LockScene';
+import { universes, type Universe } from '../../lib/universes';
+import { architectureLinks, architectureNodes } from '../../lib/maps';
+
+export function getStaticPaths() {
+  return universes.map((universe) => ({ params: { slug: universe.slug }, props: { universe } }));
+}
+
+const { universe } = Astro.props as { universe: Universe };
+const security = universe.id === 'cyber' ? await getEntry('security', 'garanties') : undefined;
+
+const demos = {
+  intelligence: {
+    title: 'Un flux simulé, de la demande au brouillon.',
+    text: 'Sept états se succèdent : demande reçue, information analysée, fiche retrouvée, document préparé, validation affichée, sortie préparée, tâche prête. Aucun e-mail n’est envoyé, aucune facture n’est émise.',
+  },
+  software: {
+    title: 'Sept blocs, une application lisible.',
+    text: 'Interface, authentification, API, intégrations, logique métier, base de données, supervision. Sélectionnez un bloc : ses liens s’allument et son rôle s’affiche. Le découpage réel se décide avec le métier.',
+  },
+  cyber: {
+    title: 'Le périmètre d’abord.',
+    text: 'Un audit décrit. Une analyse de vulnérabilités liste. Un test d’intrusion tente d’exploiter, dans le cadre autorisé. Changez de mode pour voir ce qui est regardé, et ce qui ne l’est pas.',
+  },
+} as const;
+const demo = demos[universe.id];
+---
+
+<ServiceLayout view={universe} demoTitle={demo.title} demoText={demo.text}>
+  <div slot="demo" class="grid gap-16">
+    {
+      universe.id === 'intelligence' && (
+        <>
+          <SystemScene client:visible />
+          <div class="cta-band">
+            <p class="mono mono--tone">Automatisations</p>
+            <h3 class="t-2 mt-4 max-w-3xl">Choisissez celle qui vous concerne.</h3>
+            <p class="lede mt-4">Le parcours montre ce que l’agent prépare, et ce qui reste à valider.</p>
+            <div class="mt-8">
+              <TaskMatcher client:visible />
+            </div>
+          </div>
+        </>
+      )
+    }
+    {
+      universe.id === 'software' && (
+        <NodeMap
+          id="archi-page"
+          tone="gold"
+          nodes={architectureNodes}
+          links={architectureLinks}
+          label="Blocs de l’architecture"
+          intro="Les blocs sont ceux d’une application web type. Rien ici n’est un extrait d’un projet client."
+        />
+      )
+    }
+    {
+      universe.id === 'cyber' && security && (
+        <>
+          <div class="grid items-center gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <Perimeter />
+            </div>
+            <div class="lg:col-span-5">
+              <LockScene client:visible />
+            </div>
+          </div>
+          <div class="grid gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <p class="mono mono--tone">Conditions des agents</p>
+              <p class="t-3 serif mt-4">{security.data.editorial}</p>
+              <p class="mt-4 text-parchment-dim">
+                La même exigence s’applique aux agents IA que nous installons : accès bornés, sources citées, journal, validation humaine.
+              </p>
+            </div>
+            <dl class="lg:col-span-7">
+              {security.data.points.map((point) => (
+                <div class="grid gap-2 border-t border-line/80 py-4 md:grid-cols-12">
+                  <dt class="font-display text-lg tracking-tight md:col-span-4">{point.label}</dt>
+                  <dd class="text-sm text-parchment-dim md:col-span-8">{point.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </>
+      )
+    }
+  </div>
+</ServiceLayout>

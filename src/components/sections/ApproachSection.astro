@@ -1,0 +1,60 @@
+---
+const steps = [
+  {
+    key: 'Discover',
+    title: 'Comprendre le besoin',
+    text: 'Une semaine réelle : un mail, un devis, une pièce introuvable. On regarde comment vous travaillez avant d’écrire une ligne.',
+  },
+  {
+    key: 'Design',
+    title: 'Imaginer la solution',
+    text: 'Les étapes, les outils, les décisions. Ce qu’un système peut préparer, ce qu’une personne garde.',
+  },
+  {
+    key: 'Build',
+    title: 'Construire et tester',
+    text: 'Une première version limitée et utilisable, reliée à vos outils, testée avec l’équipe.',
+  },
+  {
+    key: 'Evolve',
+    title: 'Maintenir et améliorer',
+    text: 'Ce qui coince vraiment est traité en premier. Le système suit le métier quand il change.',
+  },
+];
+---
+
+<section id="approche" class="section approach" aria-labelledby="approach-title">
+  <div class="shell">
+    <div class="grid-12">
+      <div class="col-span-12 lg:col-span-7" data-reveal>
+        <p class="mono index-line">05 — <span lang="en">Approach</span></p>
+        <h2 id="approach-title" class="t-1 mt-8">Quatre temps, <span class="serif prism">une trajectoire.</span></h2>
+      </div>
+      <div class="col-span-12 lg:col-span-4 lg:col-start-9 lg:self-end" data-reveal>
+        <p class="lede">Chaque temps a un responsable et un livrable que l’on peut relire. Rien ne part sans validation.</p>
+        <p class="mt-5"><a class="link-arrow" href="/methode">La méthode en détail <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+
+    <div class="approach__track" data-approach>
+      <svg class="approach__svg" aria-hidden="true" focusable="false">
+        <path class="approach__path-base"></path>
+        <path class="approach__path"></path>
+      </svg>
+      <ol class="approach__steps">
+        {
+          steps.map((step, index) => (
+            <li class="approach__step">
+              <span class="approach__node" aria-hidden="true" />
+              <p class="mono mono--tone">
+                {String(index + 1).padStart(2, '0')} — <span lang="en">{step.key}</span>
+              </p>
+              <h3 class="t-3">{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

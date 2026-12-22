@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Visual from '../../components/visual/Visual.astro';
+import { universes } from '../../lib/universes';
+import { services } from '../../lib/services';
+import { site } from '../../lib/site';
+
+const title = 'Expertises — IA, logiciels sur mesure et cybersécurité à Lyon — Atomixia';
+const description =
+  'Trois univers : intelligence artificielle et automatisation, logiciels sur mesure et SaaS, cybersécurité. Plus le conseil en systèmes d’information. Studio indépendant à Lyon.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Expertises Atomixia',
+    itemListElement: [...universes.map((universe) => ({ name: universe.title, href: universe.href })), { name: 'Conseil en systèmes d’information', href: services.systems.href }].map(
+      (item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: `${site.url}${item.href}` }),
+    ),
+  },
+];
+---
+
+<Base title={title} description={description} path="/services" jsonLd={jsonLd}>
+  <Header />
+  <main id="contenu">
+    <section class="page-head page-head--split" aria-labelledby="services-title">
+      <Visual scene="tide" eager />
+      <div class="shell page-head__content" data-reveal>
+        <p class="mono index-line">Expertises</p>
+        <h1 id="services-title" class="t-hero mt-8">
+          Trois univers.<br /><span class="serif prism">Un système relié.</span>
+        </h1>
+        <p class="lede mt-8">
+          Automatiser ce qui se répète, construire l’outil qui manque, protéger ce qui existe. Les trois se parlent : un agent IA s’appuie
+          sur un logiciel solide, et l’ensemble est sécurisé dès la conception.
+        </p>
+      </div>
+    </section>
+
+    <section class="section !pt-8" aria-label="Les trois univers">
+      <div class="shell">
+        <div class="service-rows">
+          {
+            universes.map((universe) => (
+              <a class:list={['service-row', universe.tone]} href={universe.href} data-reveal>
+                <span class="mono mono--tone">{universe.index}</span>
+                <span>
+                  <span class="mono block" lang="en">
+                    {universe.name}
+                  </span>
+                  <span class="t-1 mt-3 block">{universe.title}</span>
+                </span>
+                <span class="text-parchment-dim">
+                  {universe.summary}
+                  <span class="mt-4 block font-serif text-xl italic text-[var(--tone)]">{universe.promise}</span>
+                </span>
+                <span class="service-row__glyph" aria-hidden="true" />
+              </a>
+            ))
+          }
+        </div>
+
+        <div class="mt-20 grid-12 gap-y-8" data-reveal>
+          <div class="col-span-12 lg:col-span-5">
+            <p class="mono index-line">Et aussi</p>
+            <h2 class="t-2 mt-8">Quand tout le système doit être relu.</h2>
+          </div>
+          <div class="col-span-12 lg:col-span-6 lg:col-start-7 lg:self-end">
+            <p class="lede">{services.systems.summary}</p>
+            <ul class="also-list mt-8 !grid-cols-1">
+              <li>
+                <a href={services.systems.href}>
+                  <span>Conseil en systèmes d’information <small>Cartographie, architecture, priorités</small></span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="/methode">
+                  <span>La méthode <small>Comprendre, concevoir, construire, faire évoluer</small></span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section !pt-0" aria-labelledby="services-cta">
+      <div class="shell">
+        <div class="cta-band" data-reveal>
+          <p class="mono mono--tone">Vous ne savez pas par où commencer ?</p>
+          <h2 id="services-cta" class="t-2 mt-6 max-w-3xl">Décrivez la situation. <span class="serif">On trouve l’univers ensemble.</span></h2>
+          <a class="cta mt-10" href="/contact" data-magnetic>Parlons de votre projet <span class="cta-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

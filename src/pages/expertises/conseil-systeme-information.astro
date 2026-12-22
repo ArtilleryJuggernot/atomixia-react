@@ -1,24 +1,50 @@
 ---
-import ServiceShell from '../../components/ServiceShell.astro';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import type { ServiceView } from '../../lib/universes';
 import NodeMap from '../../components/NodeMap.astro';
 import Stages from '../../components/Stages.astro';
 import { services } from '../../lib/services';
 import { siLinks, siNodes } from '../../lib/maps';
 
 const service = services.systems;
-const description =
-  'Conseil en systèmes d’information : cartographie applicative, flux de données, architecture cible, dette technique, trajectoire de modernisation et préparation à l’IA. Audit, architecture, priorisation, implémentation, optimisation.';
 const stages = service.engagement.map((step, index) => ({ index: `0${index + 1}`, title: step.title.toUpperCase(), text: step.text }));
+
+const view: ServiceView = {
+  index: '+',
+  name: 'Systems Advisory',
+  title: 'Conseil en systèmes d’information',
+  tone: 'tone-systems',
+  scene: 'tide',
+  href: service.href,
+  promise: 'Une architecture qui sert votre stratégie, pas l’inverse.',
+  offers: [
+    'Cartographie applicative',
+    'Flux de données',
+    'Architecture cible',
+    'Dette technique',
+    'Trajectoire de modernisation',
+    'Préparation à l’IA',
+  ],
+  outcomes: [
+    { title: 'Une carte que l’on peut lire', text: 'Applications, flux et dépendances posés à plat, avec leurs risques.' },
+    { title: 'Des priorités argumentées', text: 'Ce qui bloque, ce qui coûte, ce qui peut attendre. Dans cet ordre.' },
+    { title: 'Un terrain prêt pour l’IA', text: 'Des données accessibles et des accès propres avant d’installer un agent.' },
+  ],
+  seo: {
+    title: 'Conseil en systèmes d’information à Lyon — Atomixia',
+    description:
+      'Conseil en systèmes d’information : cartographie applicative, flux de données, architecture cible, dette technique, trajectoire de modernisation et préparation à l’IA. Lyon et Auvergne-Rhône-Alpes.',
+  },
+  service,
+};
 ---
 
-<ServiceShell
-  service={service}
-  parent={{ name: 'Expertises', href: '/#conseil' }}
-  description={description}
+<ServiceLayout
+  view={view}
   demoTitle="Une cartographie que l’on peut lire."
   demoText="Sept applications d’une PME type et le centre relié que l’on propose. Sélectionnez un outil : ses dépendances s’allument, ses risques s’affichent. La carte réelle se construit en entretien."
 >
-  <div slot="demo" class="grid gap-10">
+  <div slot="demo" class="grid gap-16">
     <NodeMap
       id="si-map"
       tone="silver"
@@ -28,10 +54,10 @@ const stages = service.engagement.map((step, index) => ({ index: `0${index + 1}`
       intro="Exemple pédagogique. Les outils et les dettes sont ceux d’une PME type, pas d’un client nommé."
     />
     <div>
-      <p class="meta tone-text">Les cinq temps</p>
-      <div class="mt-4">
+      <p class="mono mono--tone">Les cinq temps</p>
+      <div class="mt-6">
         <Stages stages={stages} />
       </div>
     </div>
   </div>
-</ServiceShell>
+</ServiceLayout>

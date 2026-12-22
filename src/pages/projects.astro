@@ -1,0 +1,121 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Visual from '../components/visual/Visual.astro';
+import ProjectList from '../components/sections/ProjectList.astro';
+import { projects } from '../lib/projects';
+import { works, type Work } from '../lib/works';
+import { site } from '../lib/site';
+
+const artemisia = await getEntry('realisations', 'artemisia');
+const forms = works.filter((work) => work.status !== 'public');
+const families: { id: Work['family']; title: string; lede: string }[] = [
+  { id: 'automation', title: 'Automatisations', lede: 'L’agent prépare le geste qui revient. L’envoi et la décision restent à une personne.' },
+  { id: 'saas', title: 'Logiciels', lede: 'Formes de SaaS et d’outil interne, construites autour du parcours réel.' },
+  { id: 'other', title: 'Autres systèmes', lede: 'Relier les outils déjà là, écrire la carte, tester dans un cadre, expliquer l’activité.' },
+];
+const toneOf = (work: Work) =>
+  work.serviceHref.includes('cyber')
+    ? 'tone-cyber'
+    : work.family === 'automation'
+      ? 'tone-automation'
+      : work.family === 'saas'
+        ? 'tone-software'
+        : 'tone-systems';
+
+const description =
+  'Artemisia, logiciel BTP commercialisé par Atomixia, les projets du laboratoire et les formes de travail possibles en IA, logiciel et cybersécurité. Aucune référence client inventée.';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Artemisia',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description: projects[0]?.line,
+    creator: { '@id': `${site.url}/#organization` },
+  },
+];
+---
+
+<Base title="Réalisations — Atomixia" description={description} path="/projects" jsonLd={jsonLd}>
+  <Header />
+  <main id="contenu">
+    <section class="page-head page-head--split" aria-labelledby="projects-title">
+      <Visual scene="network" eager />
+      <div class="shell page-head__content" data-reveal>
+        <p class="mono index-line"><span lang="en">Selected work</span></p>
+        <h1 id="projects-title" class="t-hero mt-8">Réalisations<span class="serif prism">.</span></h1>
+        <p class="lede mt-8">
+          Montrer ce qui existe, sans rien inventer. Un produit commercialisé, les projets du laboratoire, puis les formes de travail que
+          l’on construit. Les noms de clients, logos et chiffres d’usage ne sont pas publiés.
+        </p>
+      </div>
+    </section>
+
+    <section class="section !pt-8" aria-labelledby="real-title">
+      <div class="shell">
+        <h2 id="real-title" class="mono index-line">Produit et laboratoire</h2>
+        <div class="mt-10">
+          <ProjectList projects={projects} openFirst headingLevel="h2" />
+        </div>
+        {artemisia && <p class="mt-8 max-w-3xl text-sm text-parchment-dim">{artemisia.data.note}</p>}
+      </div>
+    </section>
+
+    <section class="section !pt-0" aria-labelledby="forms-title">
+      <div class="shell">
+        <div class="grid-12 gap-y-8" data-reveal>
+          <div class="col-span-12 lg:col-span-6">
+            <p class="mono index-line">Formes de travail</p>
+            <h2 id="forms-title" class="t-1 mt-8">Ce qui se construit, <span class="serif prism">à titre d’exemple.</span></h2>
+          </div>
+          <p class="lede col-span-12 lg:col-span-5 lg:col-start-8 lg:self-end">
+            Chaque entrée décrit une forme de travail réaliste. Ce sont des exemples, pas des références client.
+          </p>
+        </div>
+
+        {
+          families.map((family) => (
+            <div class="forms-group" data-reveal>
+              <div>
+                <h3 class="t-3">{family.title}</h3>
+                <p class="mt-3 text-parchment-dim">{family.lede}</p>
+              </div>
+              <ol class="forms-list">
+                {forms
+                  .filter((work) => work.family === family.id)
+                  .map((work) => (
+                    <li id={work.id} class={toneOf(work)}>
+                      <p class="mono mono--tone">
+                        {work.statusLabel} · {work.familyLabel}
+                      </p>
+                      <h4 class="forms-list__title">{work.title}</h4>
+                      <p class="forms-list__line">{work.line}</p>
+                      <p class="text-parchment-dim">{work.text}</p>
+                      <a class="link-arrow mt-4" href={work.serviceHref}>
+                        {work.serviceCta} <span aria-hidden="true">→</span>
+                      </a>
+                    </li>
+                  ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section !pt-0" aria-labelledby="projects-cta">
+      <div class="shell">
+        <div class="cta-band" data-reveal>
+          <p class="mono mono--tone">Votre projet ici</p>
+          <h2 id="projects-cta" class="t-2 mt-6 max-w-3xl">Le prochain système <span class="serif">pourrait être le vôtre.</span></h2>
+          <a class="cta mt-10" href="/contact" data-magnetic>Parlons de votre projet <span class="cta-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

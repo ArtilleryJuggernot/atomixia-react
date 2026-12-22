@@ -1,0 +1,36 @@
+---
+import Visual from '../visual/Visual.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__visual">
+    <Visual scene="signature" eager />
+  </div>
+
+  <div class="shell hero__meta">
+    <p class="mono">Studio indépendant · Lyon</p>
+    <p class="mono hide-sm">45.76° N — 4.83° E</p>
+  </div>
+
+  <div class="shell hero__content">
+    <h1 id="hero-title" class="t-hero hero__title" data-reveal>
+      <span lang="en">
+        <span class="split-line"><span class="caps">We turn ideas</span></span>
+        <span class="split-line"><span><span class="caps">into</span> <span class="serif prism">intelligent</span></span></span>
+        <span class="split-line"><span class="serif prism">systems.</span></span>
+      </span>
+    </h1>
+
+    <div class="hero__foot" data-reveal>
+      <p class="lede">
+        Nous concevons des expériences numériques, des logiciels et des systèmes intelligents qui font avancer votre activité.
+      </p>
+      <div class="hero__actions">
+        <a class="cta" href="#expertises" data-magnetic>Découvrir nos expertises <span class="cta-arrow" aria-hidden="true">↓</span></a>
+        <a class="cta cta--ghost" href="/contact" data-magnetic>Discuter de votre projet</a>
+      </div>
+    </div>
+
+    <a class="scroll-cue mono" href="#manifeste"><i aria-hidden="true"></i>Manifeste</a>
+  </div>
+</section>

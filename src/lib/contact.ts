@@ -71,7 +71,7 @@ export function validateContact(fields: ContactFields): ContactErrors {
   }
 
   if (fields.process.length < 10 || fields.process.length > 600) {
-    errors.process = 'Décrivez le processus en une ou deux phrases.';
+    errors.process = 'Décrivez le projet en une ou deux phrases.';
   }
 
   if (fields.tools.length > 300) {

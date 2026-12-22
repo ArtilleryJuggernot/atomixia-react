@@ -1,0 +1,75 @@
+---
+import type { Project } from '../../lib/projects';
+
+interface Props {
+  projects: Project[];
+  openFirst?: boolean;
+  headingLevel?: 'h3' | 'h2';
+}
+
+const { projects, openFirst = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const facts = [
+  { key: 'context', label: 'Contexte' },
+  { key: 'problem', label: 'Problème' },
+  { key: 'solution', label: 'Solution' },
+  { key: 'result', label: 'Résultat' },
+] as const;
+---
+
+<ol class="work-list">
+  {
+    projects.map((project, index) => (
+      <li class:list={['work-item', project.tone]} id={project.id} data-sheen>
+        <details open={openFirst && index === 0 ? true : undefined}>
+          <summary>
+            <span class="mono" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <Heading class="work-item__name">
+              {project.name}
+              <span class="work-item__line">{project.line}</span>
+            </Heading>
+            <span class="work-item__meta mono mono--tone">
+              {project.kind}
+              <br />
+              <span class="text-parchment-dim">{project.statusLabel}</span>
+            </span>
+            <span class="work-item__toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="work-item__detail">
+            <dl class="work-facts">
+              {facts.map((fact) =>
+                project[fact.key] ? (
+                  <div>
+                    <dt class="mono mono--tone">{fact.label}</dt>
+                    <dd>{project[fact.key]}</dd>
+                  </div>
+                ) : null,
+              )}
+            </dl>
+            <div class="work-item__aside grid content-start gap-5">
+              <div>
+                <p class="mono">Technologies</p>
+                <ul class="chips mt-3">
+                  {project.stack.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              {project.url && (
+                <a class="link-arrow" href={project.url} rel="noopener noreferrer">
+                  Voir le projet <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              <a class="link-arrow" href={project.serviceHref}>
+                L’expertise associée <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </details>
+        <span class="work-item__sheen" aria-hidden="true" />
+      </li>
+    ))
+  }
+</ol>

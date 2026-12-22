@@ -31,7 +31,7 @@ test('signale les champs utiles', () => {
   assert.equal(errors.email, 'Indiquez une adresse e-mail valide.');
   assert.equal(errors.phone, 'Ce numéro ne semble pas complet.');
   assert.equal(errors.company, 'Indiquez l’entreprise ou la structure.');
-  assert.equal(errors.process, 'Décrivez le processus en une ou deux phrases.');
+  assert.equal(errors.process, 'Décrivez le projet en une ou deux phrases.');
   assert.equal(errors.message, 'Écrivez quelques mots de contexte (20 caractères minimum).');
   assert.equal(errors.consent, 'Cochez la case pour autoriser la réponse à votre demande.');
 });

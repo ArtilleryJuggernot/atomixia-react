@@ -7,13 +7,14 @@ export default function SystemField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const canvasNode = canvasRef.current;
+    if (!canvasNode) return;
+    const canvas: HTMLCanvasElement = canvasNode;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mobile = window.matchMedia('(max-width: 800px)').matches;
     const attributes = { alpha: true, antialias: true, powerPreference: 'high-performance' as const };
-    const gl = canvas.getContext('webgl2', attributes) || canvas.getContext('webgl', attributes);
+    const gl = (canvas.getContext('webgl2', attributes) || canvas.getContext('webgl', attributes)) as WebGLRenderingContext | null;
     if (!gl) {
       canvas.hidden = true;
       return;
@@ -62,7 +63,7 @@ export default function SystemField() {
 
     let frame = 0;
     let running = !reduce;
-    const clock = new THREE.Clock();
+    const start = performance.now();
 
     function resize() {
       const width = canvas.clientWidth;
@@ -74,7 +75,7 @@ export default function SystemField() {
     }
 
     function draw() {
-      const elapsed = clock.getElapsedTime();
+      const elapsed = (performance.now() - start) / 1000;
       if (!reduce) {
         points.rotation.y = elapsed * 0.05;
         core.position.x = Math.cos(elapsed * 0.7) * 1.15;

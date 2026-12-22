@@ -9,13 +9,14 @@ export default function LockScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const wrap = wrapRef.current;
+    const wrapNode = wrapRef.current;
     const canvas = canvasRef.current;
-    if (!wrap || !canvas) return;
+    if (!wrapNode || !canvas) return;
+    const wrap: HTMLDivElement = wrapNode;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const attributes = { alpha: true, antialias: true, powerPreference: 'high-performance' as const };
-    const gl = canvas.getContext('webgl2', attributes) || canvas.getContext('webgl', attributes);
+    const gl = (canvas.getContext('webgl2', attributes) || canvas.getContext('webgl', attributes)) as WebGLRenderingContext | null;
     if (!gl) {
       wrap.classList.add('no-gl');
       return;
@@ -38,10 +39,10 @@ export default function LockScene() {
     camera.lookAt(0, -0.02, 0);
 
     scene.add(new THREE.AmbientLight(0xb7c0ce, 0.85));
-    const key = new THREE.DirectionalLight(0xf2d9a0, 2.8);
+    const key = new THREE.DirectionalLight(0xe8f0ff, 2.8);
     key.position.set(2.4, 2.6, 3.2);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x2583ff, 1.35);
+    const rim = new THREE.DirectionalLight(0x255bff, 1.35);
     rim.position.set(-2.6, -1.1, 1.8);
     scene.add(rim);
     const glow = new THREE.PointLight(0xe8b86d, 6, 6, 2);

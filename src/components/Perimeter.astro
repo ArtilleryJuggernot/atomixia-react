@@ -156,13 +156,15 @@ const modes = [
   const order = ['audit', 'vuln', 'pentest'];
 
   document.querySelectorAll<HTMLElement>('[data-perimeter]').forEach((root) => {
-    const map = root.querySelector<HTMLElement>('[data-map]');
-    const svg = root.querySelector<SVGSVGElement>('[data-wires]');
+    const mapNode = root.querySelector<HTMLElement>('[data-map]');
+    const svgNode = root.querySelector<SVGSVGElement>('[data-wires]');
     const status = root.querySelector<HTMLElement>('[data-status]');
     const play = root.querySelector<HTMLButtonElement>('[data-play]');
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mode-btn]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-mode-panel]'));
-    if (!map || !svg) return;
+    if (!mapNode || !svgNode) return;
+    const map: HTMLElement = mapNode;
+    const svg: SVGSVGElement = svgNode;
 
     const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let index = 0;

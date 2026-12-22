@@ -1548,6 +1548,22 @@ body:has(.page-head--light) .site-header:not(.is-scrolled) .brand__word b {
   color: var(--blue);
 }
 
+body:has(.page-head--light) .site-header:not(.is-scrolled) .nav-pill {
+  border-color: rgba(8, 11, 20, 0.1);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+body:has(.page-head--light) .site-header:not(.is-scrolled) .nav-pill a {
+  color: #3a4660;
+}
+
+body:has(.page-head--light) .site-header:not(.is-scrolled) .nav-pill a:hover,
+body:has(.page-head--light) .site-header:not(.is-scrolled) .nav-pill a:focus-visible,
+body:has(.page-head--light) .site-header:not(.is-scrolled) .nav-pill a[aria-current="page"] {
+  color: var(--ink);
+  background: rgba(8, 11, 20, 0.06);
+}
+
 .page-head::after {
   content: "";
   position: absolute;
@@ -1584,7 +1600,7 @@ body:has(.page-head--light) .site-header:not(.is-scrolled) .brand__word b {
 @media (max-width: 47.99rem) {
   .page-head--split > atomixia-visual {
     inset: 0 -40% 35% -10%;
-    opacity: 0.85;
+    opacity: 0.5;
   }
 }
 

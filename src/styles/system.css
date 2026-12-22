@@ -1096,11 +1096,16 @@ atomixia-visual[data-state="live"] .visual-poster {
 
   .universe {
     justify-items: end;
+    pointer-events: none;
+  }
+
+  .universe > * {
+    pointer-events: auto;
   }
 
   .universe:nth-child(2) {
     justify-items: start;
-    padding-left: 6rem;
+    padding-left: clamp(20rem, 23vw, 22rem);
   }
 
   .universe__body {

@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { site } from '../lib/site';
-import Cursor from '../components/islands/Cursor';
 import displayFont from '@fontsource/space-grotesk/files/space-grotesk-latin-300-normal.woff2?url';
 import bodyFont from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import serifFont from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
@@ -89,7 +88,6 @@ const graphs = [organization, ...jsonLd];
     <div class="atmosphere" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <slot />
-    <Cursor client:idle />
     <script>
       import '../lib/animations/motion';
     </script>

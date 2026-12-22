@@ -1,3 +1,5 @@
+import { cursor } from './cursor';
+
 /*
  * Page motion: one module, small independent behaviours, each opt-in through a data attribute.
  * Nothing here hides content without JavaScript, and reduced motion keeps everything static.
@@ -221,7 +223,7 @@ function universes() {
   });
 }
 
-async function approach() {
+function approach() {
   const track = document.querySelector<HTMLElement>('[data-approach]');
   if (!track) return;
   const svg = track.querySelector<SVGSVGElement>('.approach__svg');
@@ -275,30 +277,50 @@ async function approach() {
   }
 
   setProgress(0);
-  const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
-  gsap.registerPlugin(ScrollTrigger);
-  const state = { progress: 0 };
-  ScrollTrigger.create({
-    trigger: track,
-    start: 'top 75%',
-    end: 'bottom 55%',
-    scrub: 0.6,
-    onUpdate: (self) => {
-      state.progress = self.progress;
-      setProgress(self.progress);
+  let current = 0;
+  let target = 0;
+  let frame = 0;
+  const measure = () => {
+    const rect = track.getBoundingClientRect();
+    const view = window.innerHeight;
+    const startAt = view * 0.75;
+    const endAt = view * 0.55;
+    target = Math.min(1, Math.max(0, (startAt - rect.top) / (rect.height + startAt - endAt)));
+    if (!frame) frame = requestAnimationFrame(tick);
+  };
+  const tick = () => {
+    current += (target - current) * 0.12;
+    if (Math.abs(target - current) < 0.001) current = target;
+    setProgress(current);
+    frame = current === target ? 0 : requestAnimationFrame(tick);
+  };
+  let listening = false;
+  new IntersectionObserver(
+    ([entry]) => {
+      if (entry?.isIntersecting && !listening) {
+        listening = true;
+        window.addEventListener('scroll', measure, { passive: true });
+        measure();
+      } else if (!entry?.isIntersecting && listening) {
+        listening = false;
+        window.removeEventListener('scroll', measure);
+        measure();
+      }
     },
-    onRefresh: () => {
-      length = draw() ?? 0;
-      setProgress(state.progress);
-    },
-  });
+    { rootMargin: '20% 0px' },
+  ).observe(track);
+  new ResizeObserver(() => {
+    length = draw() ?? 0;
+    setProgress(current);
+  }).observe(track);
 }
 
 reveals();
+cursor();
 header();
 menu();
 magnetic();
 scrollWords();
 sheen();
 universes();
-void approach();
+approach();

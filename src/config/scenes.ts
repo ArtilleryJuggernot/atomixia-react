@@ -70,7 +70,7 @@ const presets = {
   tide: {
     base: {
       particleCount: 22000,
-      particleSize: 1.6,
+      particleSize: 3.4,
       interactionStrength: 1,
       noiseScale: 0.16,
       noiseAmplitude: 0.9,
@@ -81,7 +81,7 @@ const presets = {
       maxPixelRatio: 1.5,
       renderScale: 1,
     },
-    medium: { particleCount: 9000, particleSize: 2, maxPixelRatio: 1.2 },
+    medium: { particleCount: 9000, particleSize: 4, maxPixelRatio: 1.2 },
   },
   /* Contact: dark liquid glass. */
   liquidDark: {
@@ -111,7 +111,7 @@ const presets = {
       animationSpeed: 0.06,
       glowIntensity: 0.9,
       mouseInfluence: 0.14,
-      colorPalette: [palette.ice, palette.ion, palette.lilac, palette.blue],
+      colorPalette: [palette.ice, '#d4e2ff', '#b4cbff', '#86b6ff'],
       maxPixelRatio: 1,
       renderScale: 0.5,
     },

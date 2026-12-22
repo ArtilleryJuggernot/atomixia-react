@@ -55,7 +55,7 @@ void main() {
   vColor = mix(vColor, uColors[2], smoothstep(0.75, 1.0, height) * aSeed.w);
   vColor *= 1.0 + crater * 0.8 + ring * 1.4;
   float fog = smoothstep(-30.0, -6.0, view.z);
-  vAlpha = (0.25 + 0.75 * aSeed.y) * fog;
+  vAlpha = (0.4 + 0.6 * aSeed.y) * fog;
 }
 `;
 

@@ -87,10 +87,10 @@ void main() {
 
   float vignette = smoothstep(1.55, 0.35, length((vUv - 0.5) * vec2(1.2, 1.6)));
   if (uLight > 0.5) {
-    col = mix(uC0, col, smoothstep(0.35, 0.9, v) * vignette);
+    col = mix(uC0, col, smoothstep(0.35, 0.95, v) * vignette * 0.72);
   } else {
-    col = mix(uC0, col, smoothstep(0.42, 1.0, v));
-    col *= mix(0.3, 0.9, vignette);
+    col = mix(uC0, col, smoothstep(0.26, 0.92, v));
+    col *= mix(0.4, 1.0, vignette);
   }
   float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)) + uTime) * 43758.5453) - 0.5;
   col += grain * 0.025;
